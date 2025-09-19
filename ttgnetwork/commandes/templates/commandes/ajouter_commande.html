@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-primary mb-4">Nouvelle commande pour {{ client.nom }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix unitaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for produit in produits %}
+        <tr>
+          <td>{{ produit.nom }}</td>
+          <td><input type="number" name="quantite_{{ produit.id }}" min="0" value="0" class="form-control" /></td>
+          <td>{{ produit.prix }} FCFA</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Valider la commande</button>
+    <a href="{% url 'liste_commandes' %}" class="btn btn-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}

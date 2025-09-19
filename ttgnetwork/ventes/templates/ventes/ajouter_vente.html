@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-primary mb-4">Ajouter une vente</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form method="get" class="mb-4">
+                <div class="form-group">
+                    <label for="client">Sélectionner un client</label>
+                    <select name="client" class="form-control" onchange="this.form.submit()">
+                        <option value="" disabled {% if not client_selected %}selected{% endif %}>Choisir un client</option>
+                        {% for client in clients %}
+                            <option value="{{ client.id }}" {% if client_selected and client.id == client_selected.id %}selected{% endif %}>
+                                {{ client.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+            {% if client_selected %}
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="hidden" name="client" value="{{ client_selected.id }}">
+
+                <div class="form-group">
+                    <label for="commande">Commande liée</label>
+                    <select name="commande" class="form-control">
+                        <option value="" selected>Aucune commande</option>
+                        {% for commande in commandes %}
+                            <option value="{{ commande.id }}">
+                                {{ commande.secretekey|slice:":8" }} – {{ commande.date_commande|date:"d/m/Y H:i" }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="remise">Remise (FCFA)</label>
+                    <input type="number" name="remise" class="form-control" value="0" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="statut">Statut</label>
+                    <select name="statut" class="form-control">
+                        <option value="EN_ATTENTE">En attente</option>
+                        <option value="PAYEE">Payée</option>
+                        <option value="ANNULEE">Annulée</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Enregistrer</button>
+                <a href="{% url 'liste_ventes' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+            {% else %}
+                <div class="alert alert-info mt-4">Veuillez d'abord sélectionner un client pour afficher ses commandes.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

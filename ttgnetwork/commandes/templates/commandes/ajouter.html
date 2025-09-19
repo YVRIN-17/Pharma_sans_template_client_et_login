@@ -1,0 +1,19 @@
+<h2>Nouvelle commande pour {{ client.nom }}</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+        </tr>
+        {% for produit in produits %}
+        <tr>
+            <td>{{ produit.nom }}</td>
+            <td>{{ produit.prix }}</td>
+            <td><input type="number" name="quantite_{{ produit.id }}" min="0" value="0"></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit">Créer la commande</button>
+</form>

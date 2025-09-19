@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-danger mb-4">Supprimer le client</h2>
+  <div class="card shadow">
+    <div class="card-body">
+      <p>Voulez-vous vraiment supprimer ce client ?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a href="{% url 'detail_client' client.secretekey %}" class="btn btn-secondary">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

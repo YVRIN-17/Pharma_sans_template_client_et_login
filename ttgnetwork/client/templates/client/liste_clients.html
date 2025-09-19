@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-primary mb-4">Clients</h2>
+  <a href="{% url 'ajouter_client' %}" class="btn btn-primary mb-3">Ajouter un client</a>
+  <div class="card shadow">
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+             <th>Adresse</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for client in clients %}
+          <tr>
+            <td>{{ client.nom }}</td>
+            <td>{{ client.email }}</td>
+            <td>{{ client.telephone }}</td>
+            <td>{{ client.adresse }}</td>
+            <td>
+              <a href="{% url 'detail_client' client.secretekey %}" class="btn btn-info btn-sm">Voir</a>
+              <a href="{% url 'modifier_client' client.secretekey %}" class="btn btn-warning btn-sm">Modifier</a>
+              <a href="{% url 'supprimer_client' client.secretekey %}" class="btn btn-danger btn-sm">Supprimer</a>
+
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

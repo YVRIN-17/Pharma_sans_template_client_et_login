@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-primary mb-4">Détail du produit</h2>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <p><strong>Nom :</strong> {{ produit.nom }}</p>
+            <p><strong>Description :</strong> {{ produit.description|default:"-" }}</p>
+            <p><strong>Prix :</strong> {{ produit.prix }} FCFA</p>
+            <p><strong>Quantité :</strong> {{ produit.quantite }}</p>
+            <p><strong>Statut :</strong>
+                {% if produit.est_en_rupture %}
+                    <span class="badge bg-danger">Rupture</span>
+                {% elif produit.stock_faible %}
+                    <span class="badge bg-warning text-dark">Stock faible</span>
+                {% else %}
+                    <span class="badge bg-success">Disponible</span>
+                {% endif %}
+            </p>
+            <p><strong>Date d'expiration :</strong>
+                {% if produit.date_expiration %}
+                    {{ produit.date_expiration|date:"d/m/Y" }}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+            <p><strong>Date d'ajout :</strong> {{ produit.date_ajout|date:"d/m/Y H:i" }}</p>
+            <p><strong>Identifiant sécurisé :</strong> {{ produit.secretekey }}</p>
+
+            <a href="{% url 'liste_produits' %}" class="btn btn-secondary mt-3">Retour à la liste</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

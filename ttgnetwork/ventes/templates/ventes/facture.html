@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture {{ vente.numero_facture }}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/style_facture.css' %}">
+</head>
+<body class="p-4">
+
+    <div class="text-center mb-4">
+        <h2 class="text-primary">Facture</h2>
+        <p><strong>Numéro :</strong> {{ vente.numero_facture }}</p>
+        <p><strong>Date :</strong> {{ vente.date_vente|date:"d/m/Y H:i" }}</p>
+        <p><strong>Statut :</strong> {{ vente.statut }}</p>
+    </div>
+
+    <div class="mb-4">
+        <h5 class="text-secondary">Informations client</h5>
+        <p><strong>Nom :</strong> {{ vente.client.nom }}</p>
+        <p><strong>Email :</strong> {{ vente.client.email }}</p>
+        <p><strong>Téléphone :</strong> {{ vente.client.telephone }}</p>
+        <p><strong>Adresse :</strong> {{ vente.client.adresse }}</p>
+    </div>
+
+    <h5 class="text-secondary">Produits achetés</h5>
+    <table class="table table-bordered">
+        <thead class="thead-light">
+            <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix unitaire</th>
+                <th>Sous-total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ligne in vente.lignes.all %}
+            <tr>
+                <td>{{ ligne.produit.nom }}</td>
+                <td>{{ ligne.quantite }}</td>
+                <td>{{ ligne.prix_unitaire|floatformat:2 }} FCFA</td>
+                <td>{{ ligne.sous_total|floatformat:2 }} FCFA</td>  ✅
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">Aucun produit dans cette vente.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="mt-4">
+        <p><strong>Remise :</strong> {{ vente.remise|floatformat:2 }} FCFA</p>
+        <p><strong>Total à payer :</strong> {{ vente.total|floatformat:2 }} FCFA</p>
+    </div>
+
+    <div class="mt-5 text-right">
+        <a href="{% url 'facture_pdf' vente.secretekey %}" class="btn btn-outline-primary" target="_blank">
+            Télécharger la facture en PDF
+        </a>
+    </div>
+
+</body>
+</html>

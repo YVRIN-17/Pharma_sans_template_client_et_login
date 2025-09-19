@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-success mb-4">Clients</h2>
+  <div class="card shadow">
+    <div class="card-body">
+      <p class="lead">Liste des clients.</p>
+      <a href="{% url 'ajouter_produit' %}" class="btn btn-success">Ajouter un produit</a>
+     <ul>
+       {% for produit in produits %}
+       <li>{{ produit.nom }} - {{ produit.quantite }} en stock</li>
+       {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

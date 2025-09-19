@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-danger mb-4">Supprimer la vente</h2>
+
+    <div class="card border-danger shadow">
+        <div class="card-body">
+            <p class="lead">Es-tu sûr de vouloir supprimer cette vente ?</p>
+
+            <ul class="list-group mb-4">
+                <li class="list-group-item"><strong>Client :</strong> {{ vente.client.nom }}</li>
+                <li class="list-group-item"><strong>Facture :</strong> {{ vente.numero_facture }}</li>
+                <li class="list-group-item"><strong>Montant :</strong> {{ vente.total }} FCFA</li>
+                <li class="list-group-item"><strong>Date :</strong> {{ vente.date_vente|date:"d/m/Y H:i" }}</li>
+            </ul>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                <a href="{% url 'liste_ventes' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
