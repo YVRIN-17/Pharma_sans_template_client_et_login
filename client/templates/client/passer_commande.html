@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Passer une commande</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="client" class="form-label">Client</label>
+      <input type="text" class="form-control" id="client" name="client" value="{{ client.nom }} ({{ client.email }})" readonly>
+    </div>
+    <h5>Produits disponibles</h5>
+    <ul class="list-group mb-3">
+      {% for produit in produits %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ produit.nom }}</strong><br>
+            <span>{{ produit.description }}</span><br>
+            <span>Prix : {{ produit.prix|floatformat:2 }} FCFA</span>
+          </div>
+          <input type="number" min="0" name="quantite_{{ produit.id }}" class="form-control ms-3" style="width: 80px;" placeholder="Qté">
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mb-3">
+      <label for="mode_paiement" class="form-label">Mode de paiement</label>
+      <select name="mode_paiement" id="mode_paiement" class="form-select">
+        <option value="ESPECES">Espèces</option>
+        <option value="CARTE">Carte</option>
+        <option value="VIREMENT">Virement</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Valider la commande</button>
+    <a href="{% url 'liste_commandes' client.secretekey %}" class="btn btn-secondary">Retour à mes commandes</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Historique des mails</h2>
+  {% if commandes or ventes %}
+    <ul class="list-group mb-4">
+      {% for commande in commandes %}
+        <li class="list-group-item">
+          <strong>Accusé de réception</strong> - Commande n° {{ commande.secretekey }}<br>
+          <span>Date : {{ commande.date_commande|date:"d/m/Y H:i" }}</span>
+        </li>
+      {% endfor %}
+      {% for vente in ventes %}
+        <li class="list-group-item">
+          <strong>Facture envoyée</strong> - Facture n° {{ vente.numero_facture }}<br>
+          <span>Date : {{ vente.date_vente|date:"d/m/Y H:i" }}</span>
+          <a href="{% url 'voir_facture_client' vente.secretekey %}" class="btn btn-sm btn-primary ms-2">Voir la facture</a>
+          <a href="{% url 'telecharger_facture_client' vente.secretekey %}" class="btn btn-sm btn-success ms-2">PDF</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">Aucun mail reçu pour l'instant.</div>
+  {% endif %}
+  <a href="{% url 'espace_client' client.secretekey %}" class="btn btn-secondary">Retour à l'espace client</a>
+</div>
+{% endblock %}

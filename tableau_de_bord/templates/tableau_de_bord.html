@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-dark mb-4">Tableau de bord</h2>
+  <div class="row">
+    <div class="col-md-3 mb-3">
+      <a href="/commandes/" style="text-decoration:none;">
+        <div class="card bg-primary text-white shadow">
+          <div class="card-body">
+            <h5>Commandes</h5>
+            <h2>{{ nb_commandes }}</h2>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="/ventes/" style="text-decoration:none;">
+        <div class="card bg-warning text-white shadow">
+          <div class="card-body">
+            <h5>Ventes</h5>
+            <h2>{{ nb_ventes }}</h2>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="/stock/" style="text-decoration:none;">
+        <div class="card bg-success text-white shadow">
+          <div class="card-body">
+            <h5>Produits</h5>
+            <h2>{{ nb_produits }}</h2>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 mb-3">
+      <a href="/stock/" style="text-decoration:none;">
+        <div class="card bg-danger text-white shadow">
+          <div class="card-body">
+            <h5>Stock faible</h5>
+            <h2>{{ nb_stock_faible }}</h2>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  {% if produits_stock_faible %}
+  <div class="alert alert-danger mt-4">
+    <h5>Attention : produits en stock faible</h5>
+    <ul>
+      {% for produit in produits_stock_faible %}
+        <li>{{ produit.nom }} ({{ produit.quantite }} en stock, seuil : {{ produit.seuil_alerte }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

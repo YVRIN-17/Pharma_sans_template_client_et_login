@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Modifier la commande</h2>
+  <form method="post">
+    {% csrf_token %}
+    <h5>Produits</h5>
+    <ul class="list-group mb-3">
+      {% for produit in produits %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ produit.nom }}</strong><br>
+            <span>{{ produit.description }}</span><br>
+            <span>Prix : {{ produit.prix|floatformat:2 }} FCFA</span>
+          </div>
+          <input type="number" min="0" name="quantite_{{ produit.id }}" class="form-control ms-3" style="width: 80px;" placeholder="Qté" value="{{ quantites.produit.id|default:0 }}">
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mb-3">
+      <label for="mode_paiement" class="form-label">Mode de paiement</label>
+      <select name="mode_paiement" id="mode_paiement" class="form-select">
+        <option value="ESPECES" {% if commande.mode_paiement == 'ESPECES' %}selected{% endif %}>Espèces</option>
+        <option value="CARTE" {% if commande.mode_paiement == 'CARTE' %}selected{% endif %}>Carte</option>
+        <option value="VIREMENT" {% if commande.mode_paiement == 'VIREMENT' %}selected{% endif %}>Virement</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="{% url 'liste_commandes' commande.client.secretekey %}" class="btn btn-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}

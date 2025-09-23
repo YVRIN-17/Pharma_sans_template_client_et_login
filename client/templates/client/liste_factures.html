@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Mes Factures</h2>
+  {% if ventes %}
+    <ul class="list-group mb-4">
+      {% for vente in ventes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>Facture n°:</strong> {{ vente.numero_facture }}<br>
+            <strong>Date :</strong> {{ vente.date_vente|date:"d/m/Y H:i" }}<br>
+            <strong>Total :</strong> {{ vente.total|floatformat:2 }} FCFA
+          </div>
+          <a href="{% url 'voir_facture_client' vente.secretekey %}" class="btn btn-primary">Voir la facture</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">Aucune facture disponible.</div>
+  {% endif %}
+  <a href="{% url 'espace_client' client.secretekey %}" class="btn btn-secondary">Retour à l'espace client</a>
+</div>
+{% endblock %}

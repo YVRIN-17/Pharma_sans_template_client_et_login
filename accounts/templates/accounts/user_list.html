@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Utilisateurs</h2>
+  <a href="{% url 'admin_create_user' %}" class="btn btn-primary mb-3">Créer un utilisateur</a>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Identifiant</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Statut</th>
+        <th>Actions</th>
+        <th>Client</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.identifiant }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.get_role_display }}</td>
+        <td>
+          {% if user.is_blocked %}
+            <span class="badge bg-danger">Bloqué</span>
+          {% else %}
+            <span class="badge bg-success">Actif</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if user.is_blocked %}
+            <a href="{% url 'unblock_user' user.id %}" class="btn btn-sm btn-success">Débloquer</a>
+          {% else %}
+            <a href="{% url 'block_user' user.id %}" class="btn btn-sm btn-warning">Bloquer</a>
+          {% endif %}
+          <a href="{% url 'delete_user' user.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cet utilisateur ?');">Supprimer</a>
+        </td>
+        <td>
+          {% if user.client %}
+            {{ user.client.nom }}<br>
+            <a href="{% url 'liste_produits_client' user.client.secretekey %}" class="btn btn-sm btn-outline-primary mt-1">
+              Voir produits
+            </a>
+          {% else %}
+            <span class="text-muted">Aucun</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-warning mb-4">Modifier la commande</h2>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="statut">Statut de la commande</label>
+                    <select name="statut" id="statut" class="form-control">
+                        {% for code, label in commande.STATUTS %}
+                            <option value="{{ code }}" {% if commande.statut == code %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <hr>
+                <h5 class="mt-4">Modifier les quantités des produits :</h5>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Prix unitaire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produit in produits %}
+                        <tr>
+                            <td>{{ produit.nom }}</td>
+                            <td>
+                                <input type="number" name="quantite_{{ produit.id }}" class="form-control"
+                                       value="{% for ligne in lignes %}{% if ligne.produit.id == produit.id %}{{ ligne.quantite }}{% endif %}{% endfor %}">
+                            </td>
+                            <td>{{ produit.prix }} FCFA</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn btn-warning">Enregistrer les modifications</button>
+                <a href="{% url 'detail_commande' commande.secretekey %}" class="btn btn-secondary ml-2">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

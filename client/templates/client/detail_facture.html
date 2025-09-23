@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Détail de la facture</h2>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Facture n°: {{ vente.numero_facture }}</h5>
+      <p><strong>Date :</strong> {{ vente.date_vente|date:"d/m/Y H:i" }}</p>
+      <p><strong>Client :</strong> {{ vente.client.nom }} ({{ vente.client.email }})</p>
+      <p><strong>Adresse :</strong> {{ vente.client.adresse|default:'Non renseignée' }}</p>
+      <p><strong>Statut :</strong> {{ vente.get_statut_display }}</p>
+      <p><strong>Commande liée :</strong> {{ vente.commande.secretekey }}</p>
+    </div>
+  </div>
+  <h5>Produits</h5>
+  <ul class="list-group mb-3">
+    {% for ligne in vente.lignes.all %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ ligne.produit.nom }} x {{ ligne.quantite }}
+        <span>{{ ligne.prix_unitaire|floatformat:2 }} FCFA</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item">Aucun produit</li>
+    {% endfor %}
+  </ul>
+  <div class="mb-3">
+    <strong>Total à payer :</strong> {{ vente.total|floatformat:2 }} FCFA
+  </div>
+  <a href="{% url 'telecharger_facture_client' vente.secretekey %}" class="btn btn-success me-2">Télécharger la facture (PDF)</a>
+  <a href="{% url 'liste_factures_client' vente.client.secretekey %}" class="btn btn-secondary">Retour à la liste des factures</a>
+</div>
+{% endblock %}

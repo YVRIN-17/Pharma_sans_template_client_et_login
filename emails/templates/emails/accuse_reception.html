@@ -1,0 +1,9 @@
+<p>Bonjour {{ commande.client.nom }},</p>
+
+<p>Nous avons bien reçu votre commande <strong>{{ commande.secretekey }}</strong> passée le {{ commande.date_commande|date:"d/m/Y H:i" }}.</p>
+
+<p>Mode de paiement choisi : <strong>{{ commande.get_mode_paiement_display }}</strong></p>
+
+<p>Elle est en cours de traitement. Vous recevrez une facture dès validation du paiement.</p>
+
+<p>Cordialement,<br>TTGNetwork</p>

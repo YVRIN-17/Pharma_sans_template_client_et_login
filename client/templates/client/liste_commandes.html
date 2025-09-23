@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Mes commandes</h2>
+  {% if commandes %}
+    <ul class="list-group mb-4">
+      {% for commande in commandes %}
+        <li class="list-group-item">
+          <div>
+            <strong>Commande n°:</strong> {{ commande.secretekey }}<br>
+            <strong>Date :</strong> {{ commande.date_commande|date:"d/m/Y H:i" }}<br>
+            <strong>Statut :</strong> {{ commande.get_statut_display }}
+          </div>
+          {% if commande.paiement_valide %}
+            <span class="badge bg-success">Payée</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">En attente paiement</span>
+          {% endif %}
+          <a href="{% url 'modifier_commande_client' commande.secretekey %}" class="btn btn-sm btn-outline-secondary ms-2">Modifier</a>
+          <a href="{% url 'supprimer_commande_client' commande.secretekey %}" class="btn btn-sm btn-outline-danger ms-2" onclick="return confirm('Voulez-vous vraiment supprimer cette commande ?');">Supprimer</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">Aucune commande trouvée.</div>
+  {% endif %}
+    <a href="{% url 'passer_commande' client.secretekey %}" class="btn btn-primary">Passer une commande</a>
+  <a href="{% url 'espace_client' client.secretekey %}" class="btn btn-secondary">Retour à l'espace client</a>
+</div>
+{% endblock %}

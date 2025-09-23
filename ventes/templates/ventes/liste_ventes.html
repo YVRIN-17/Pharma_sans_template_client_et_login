@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-primary mb-4">Ventes</h2>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+
+            <!-- Bouton pour ajouter une vente -->
+            <form method="get" action="{% url 'ajouter_vente' %}">
+                <div class="form-row align-items-center">
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-sm btn-primary mb-3">Ajouter une vente</button>
+                    </div>
+                </div>
+            </form>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <p class="lead">Liste des ventes :</p>
+            <table class="table table-bordered table-responsive-sm">
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Facture</th>
+                        <th>Montant</th>
+                        <th>Remise</th>
+                        <th>Statut</th>
+                        <th>Commande</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vente in ventes %}
+                    <tr>
+                        <td>{{ vente.client.nom }}</td>
+                        <td>{{ vente.numero_facture }}</td>
+                        <td>{{ vente.total }} FCFA</td>
+                        <td>{{ vente.remise }} FCFA</td>
+                        <td>
+                            {% if vente.statut == "PAYEE" %}
+                                <span class="badge badge-success">Payée</span>
+                            {% elif vente.statut == "EN_ATTENTE" %}
+                                <span class="badge badge-warning">En attente</span>
+                            {% elif vente.statut == "ANNULEE" %}
+                                <span class="badge badge-danger">Annulée</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if vente.commande %}
+                                <a href="{% url 'voir_commande' vente.commande.secretekey %}" class="btn btn-outline-dark btn-sm">
+                                    {{ vente.commande.secretekey|slice:":8" }}...
+                                </a>
+                            {% else %}
+                                <span class="text-muted">–</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ vente.date_vente|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <div class="d-flex flex-column align-items-stretch">
+                                <a href="{% url 'facture_detail' vente.secretekey %}" class="btn btn-info btn-sm mb-2 w-100">Voir</a>
+                                <a href="{% url 'modifier_vente' vente.secretekey %}" class="btn btn-warning btn-sm mb-2 w-100">Modifier</a>
+                                <a href="{% url 'supprimer_vente' vente.secretekey %}" class="btn btn-danger btn-sm w-100">Supprimer</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center">Aucune vente enregistrée.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

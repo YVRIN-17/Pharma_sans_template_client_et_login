@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Historique des e-mails</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Expéditeur</th>
+        <th>Destinataire</th>
+        <th>Sujet</th>
+        <th>Message</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mail in emails %}
+      <tr>
+        <td>{{ mail.date|date:'d/m/Y H:i' }}</td>
+        <td>{{ mail.type }}</td>
+        <td>{{ mail.expediteur }}</td>
+        <td>{{ mail.destinataire }}</td>
+        <td>{{ mail.sujet }}</td>
+        <td>{{ mail.message|truncatechars:50 }}</td>
+        <td>
+          <form method="post" action="{% url 'supprimer_mail' mail.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ce mail ?');">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+  <tr><td colspan="7" class="text-center">Aucun e-mail trouvé.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

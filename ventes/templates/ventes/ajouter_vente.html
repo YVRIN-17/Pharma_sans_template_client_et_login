@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block 'corps' %}
+<div class="container py-5">
+    <h2 class="text-primary mb-4">Ajouter une vente</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <!-- Formulaire GET pour sélectionner le client -->
+            <form method="get" class="mb-4">
+                <div class="form-group">
+                    <label for="client">Sélectionner un client</label>
+                    <select name="client" class="form-control" onchange="this.form.submit()">
+                        <option value="" disabled {% if not client %}selected{% endif %}>Choisir un client</option>
+                        {% for c in clients %}
+                            <option value="{{ c.id }}" {% if client and c.id == client.id %}selected{% endif %}>
+                                {{ c.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+            {% if client %}
+            <!-- Formulaire POST pour créer la vente -->
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="client" value="{{ client.id }}">
+
+                <div class="form-group">
+                    <label for="commande">Commande liée</label>
+                    <select name="commande" class="form-control">
+                        <option value="" selected>Aucune commande</option>
+                        {% for commande in commandes %}
+                            <option value="{{ commande.id }}">
+                                {{ commande.secretekey|slice:":8" }} – {{ commande.date_commande|date:"d/m/Y H:i" }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="remise">Remise (FCFA)</label>
+                    <input type="number" name="remise" class="form-control" value="0" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="statut">Statut</label>
+                    <select name="statut" class="form-control">
+                        <option value="EN_ATTENTE">En attente</option>
+                        <option value="PAYEE">Payée</option>
+                        <option value="ANNULEE">Annulée</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Enregistrer</button>
+                <a href="{% url 'liste_ventes' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+
+            <!-- ✅ Affichage des produits de la commande -->
+            {% if lignes_commande %}
+            <hr class="my-4">
+            <h5 class="text-secondary">Produits de la commande</h5>
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Produit</th>
+                        <th class="text-center">Quantité</th>
+                        <th class="text-right">Prix unitaire</th>
+                        <th class="text-right">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ligne in lignes_commande %}
+                    <tr>
+                        <td>{{ ligne.produit.nom }}</td>
+                        <td class="text-center">{{ ligne.quantite }}</td>
+                        <td class="text-right">{{ ligne.prix_unitaire|floatformat:2 }} FCFA</td>
+                        <td class="text-right">{{ ligne.sous_total|floatformat:2 }} FCFA</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+
+            {% else %}
+                <div class="alert alert-info mt-4">Veuillez d'abord sélectionner un client pour afficher ses commandes.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

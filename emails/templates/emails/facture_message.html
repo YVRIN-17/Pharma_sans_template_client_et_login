@@ -1,0 +1,26 @@
+<p>Bonjour {{ vente.client.nom }},</p>
+<p>Veuillez trouver en pièce jointe la facture de votre commande <strong>{{ vente.commande.secretekey }}</strong> passée le {{ vente.commande.date_commande|date:"d/m/Y H:i" }}.</p>
+
+<h4>Détails de la commande :</h4>
+<ul>
+	<li><strong>Nom :</strong> {{ vente.client.nom|default:'Non renseigné' }}</li>
+	<li><strong>Email :</strong> {{ vente.client.email|default:'Non renseigné' }}</li>
+	<li><strong>Téléphone :</strong> {{ vente.client.telephone|default:'Non renseigné' }}</li>
+	<li><strong>Adresse :</strong> {{ vente.client.adresse|default:'Non renseigné' }}</li>
+	<li><strong>Date commande :</strong> {{ vente.commande.date_commande|date:"d/m/Y H:i" }}</li>
+	<li><strong>Statut :</strong> {{ vente.commande.get_statut_display }}</li>
+	<li><strong>Mode de paiement :</strong> {{ vente.commande.get_mode_paiement_display }}</li>
+</ul>
+
+<h5>Produits :</h5>
+<ul>
+{% for ligne in vente.commande.lignes.all %}
+	<li>{{ ligne.produit.nom }} x {{ ligne.quantite }} ({{ ligne.prix_unitaire|floatformat:2 }} FCFA)</li>
+{% empty %}
+	<li>Aucun produit</li>
+{% endfor %}
+</ul>
+
+<p><strong>Total à payer :</strong> {{ vente.total|floatformat:2 }} FCFA</p>
+
+<p>Merci pour votre confiance.<br>TTGNetwork</p>

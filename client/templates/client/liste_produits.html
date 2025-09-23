@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Liste des produits</h2>
+  {% if produits %}
+    <ul class="list-group mb-4">
+      {% for produit in produits %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ produit.nom }}</strong><br>
+            <span>{{ produit.description }}</span><br>
+            <span>Prix : {{ produit.prix|floatformat:2 }} FCFA</span>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">Aucun produit disponible.</div>
+  {% endif %}
+  <a href="{% url 'espace_client' client.secretekey %}" class="btn btn-secondary">Retour à l'espace client</a>
+</div>
+{% endblock %}

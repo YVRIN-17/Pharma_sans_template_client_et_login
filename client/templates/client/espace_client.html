@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2>Espace Client</h2>
+  <div class="alert alert-info">Bienvenue dans votre espace client.</div>
+  <ul class="list-group mb-4">
+  <li class="list-group-item"><a href="{% url 'liste_produits' %}">Voir les produits</a></li>
+  <li class="list-group-item"><a href="{% url 'liste_commandes' client.secretekey %}">Mes commandes</a></li>
+  <li class="list-group-item"><a href="{% url 'liste_factures_client' client.secretekey %}">Mes factures</a></li>
+  <li class="list-group-item"><a href="{% url 'historique_mails' client.secretekey %}">Historique des mails</a></li>
+  </ul>
+</div>
+{% endblock %}

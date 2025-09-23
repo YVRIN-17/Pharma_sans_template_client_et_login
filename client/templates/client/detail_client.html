@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block 'corps' %}
+<div class="container py-5">
+  <h2 class="text-primary mb-4">Détail du client</h2>
+  <div class="card shadow">
+    <div class="card-body">
+      <p><strong>Nom :</strong> {{ client.nom }}</p>
+      <p><strong>Prénom :</strong> {{ client.prenom }}</p>
+      <p><strong>Email :</strong> {{ client.email }}</p>
+      <p><strong>Téléphone :</strong> {{ client.telephone }}</p>
+      <p><strong>Adresse :</strong> {{ client.adresse }}</p>
+      <a href="{% url 'modifier_client' client.secretekey %}" class="btn btn-warning">Modifier</a>
+      <a href="{% url 'supprimer_client' client.secretekey %}" class="btn btn-danger">Supprimer</a>
+      <a href="{% url 'liste_client'  %}" class="btn btn-secondary">Retour</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
