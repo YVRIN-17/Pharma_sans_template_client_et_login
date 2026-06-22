@@ -1123,3 +1123,20 @@ a {
 
 .custom-table td {
   color: #000; }
+
+
+  /* Correctif pour forcer mes boutons à respirer */
+.btn-custom-fix {
+    padding: 10px 20px !important; 
+    font-size: 15px !important;
+}
+
+.site-section {
+  padding: 2.5em 0; }
+  @media (min-width: 768px) {
+    #yr{
+      margin-top:10px ;
+    }
+
+     }
+
